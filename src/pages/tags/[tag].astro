@@ -1,23 +1,22 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const slugify = (tag: string) => tag.toLowerCase().replace(/\s+/g, '-');
 
 export async function getStaticPaths() {
-  const allPosts = Object.values(import.meta.glob('../posts/*.md', { eager: true }));
+  const allPosts = await getCollection('blog');
 
-  // Zbieramy mapę: tag -> lista postów z tym tagiem
   const postsByTag = new Map();
-
   for (const post of allPosts) {
-    for (const tag of post.frontmatter.tags ?? []) {
-      if (!postsByTag.has(tag)) {
-        postsByTag.set(tag, []);
-      }
+    for (const tag of post.data.tags) {
+      if (!postsByTag.has(tag)) postsByTag.set(tag, []);
       postsByTag.get(tag).push(post);
     }
   }
 
   return [...postsByTag.entries()].map(([tag, posts]) => ({
-    params: { tag },
+    params: { tag: slugify(tag) },
     props: { tag, posts },
   }));
 }
@@ -28,20 +27,14 @@ const pageTitle = `Posts tagged: ${tag}`;
 
 <BaseLayout pageTitle={pageTitle}>
   <h2>{posts.length} post(s) tagged "{tag}"</h2>
-
   <ul>
     {posts.map((post: any) => (
-      <li>
-        <a href={post.url}>{post.frontmatter.title}</a>
-      </li>
+      <li><a href={`/blog/${post.id}`}>{post.data.title}</a></li>
     ))}
   </ul>
-
   <p><a href="/tags/">← All tags</a></p>
 </BaseLayout>
 
 <style>
-  a {
-    color: #00539F;
-  }
+  a { color: #00539F; }
 </style>
