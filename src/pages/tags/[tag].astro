@@ -1,27 +1,47 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import BlogPost from '../../components/BlogPost.astro';
 
 export async function getStaticPaths() {
   const allPosts = Object.values(import.meta.glob('../posts/*.md', { eager: true }));
 
-  const uniqueTags = [...new Set(allPosts.map((post: any) => post.frontmatter.tags).flat())];
+  // Zbieramy mapę: tag -> lista postów z tym tagiem
+  const postsByTag = new Map();
 
-  return uniqueTags.map((tag) => {
-    const filteredPosts = allPosts.filter((post: any) => post.frontmatter.tags.includes(tag));
-    return {
-      params: { tag },
-      props: { posts: filteredPosts },
-    };
-  });
+  for (const post of allPosts) {
+    for (const tag of post.frontmatter.tags ?? []) {
+      if (!postsByTag.has(tag)) {
+        postsByTag.set(tag, []);
+      }
+      postsByTag.get(tag).push(post);
+    }
+  }
+
+  return [...postsByTag.entries()].map(([tag, posts]) => ({
+    params: { tag },
+    props: { tag, posts },
+  }));
 }
 
-const { tag } = Astro.params;
-const { posts } = Astro.props;
+const { tag, posts } = Astro.props;
+const pageTitle = `Posts tagged: ${tag}`;
 ---
-<BaseLayout pageTitle={tag}>
-  <p>Posts tagged with {tag}</p>
+
+<BaseLayout pageTitle={pageTitle}>
+  <h2>{posts.length} post(s) tagged "{tag}"</h2>
+
   <ul>
-    {posts.map((post: any) => <BlogPost url={post.url} title={post.frontmatter.title}/>)}
+    {posts.map((post: any) => (
+      <li>
+        <a href={post.url}>{post.frontmatter.title}</a>
+      </li>
+    ))}
   </ul>
+
+  <p><a href="/tags/">← All tags</a></p>
 </BaseLayout>
+
+<style>
+  a {
+    color: #00539F;
+  }
+</style>
