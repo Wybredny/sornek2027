@@ -21,13 +21,10 @@ const textCase = "lowercase";
 ---
 
 
-<BaseLayout>
+<BaseLayout pageTitle={pageTitle}>
  
 
-  <h2>My awesome About</h2>
-
-
-<h2>... and my new Astro site!</h2>
+ <h2>... and my new Astro site!</h2>
 
   <p>I am working through Astro's introductory tutorial. This is the second page on my website, and it's the first one I built myself!</p>
 
@@ -53,7 +50,7 @@ const textCase = "lowercase";
 
 </BaseLayout>
 
-    <style define:vars={{skillColor}}>
+    <style define:vars={{ skillColor, fontWeight, textCase }}>
 
         .skill {
           color: var(--skillColor);

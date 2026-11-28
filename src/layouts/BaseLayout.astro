@@ -6,6 +6,7 @@ import "../styles/global.css";
 const { pageTitle = 'Portfolio Rafal Sornek', description = '' } = Astro.props;
 ---
 
+<!-- TODO: lang="pl" przy tłumaczeniu -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -13,7 +14,7 @@ const { pageTitle = 'Portfolio Rafal Sornek', description = '' } = Astro.props;
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} >
-    <title>Astro</title>
+    <title>{pageTitle}</title>
   </head>
   <body>
 
@@ -24,9 +25,7 @@ const { pageTitle = 'Portfolio Rafal Sornek', description = '' } = Astro.props;
   </main>
    <Footer />
    
-   <script>
-    import "../scripts/menu.js";
-  </script>
+  
 
     </body>
 </html>

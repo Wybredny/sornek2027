@@ -6,13 +6,10 @@ const pageTitle = "My Astro Learning Blog";
 
 ---
 
-<BaseLayout>
+<BaseLayout pageTitle={pageTitle}>
 
 
 
-
-  
-   <h1>Blog</h1>
   <h2>... and my new Blog site!</h2>
 
   <p>This site will update as I complete more of the tutorial, so keep checking back and see how my journey is going!</p>
@@ -20,12 +17,6 @@ const pageTitle = "My Astro Learning Blog";
       {allPosts.map((post: any) => <BlogPost url={post.url} title={post.frontmatter.title} />)}
      </ul>
      
-
-
-    <script>
-    import "../scripts/menu.js";
-    </script>
-
     
     </BaseLayout>
 
