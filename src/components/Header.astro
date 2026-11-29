@@ -2,18 +2,43 @@
 import Menu from './Menu.astro';
 import Navigation from './Navigation.astro';
 import ThemeIcon from './ThemeIcon.astro';
+import LangSwitch from './LangSwitch.astro';
 ---
 <header>
   <nav>
-      <div>
-        <ThemeIcon />
-          <Menu />
-      </div>
-    <Navigation />
+    <div class="nav-left">
+      <a href="/" class="logo-link" aria-label="Sornek&Partners - home">
+        <img src="/sornek-logo.png" alt="Sornek&Partners" class="logo" />
+      </a>
+      <ThemeIcon />
+      <Menu />
+    </div>
+    <div class="nav-right">
+      <Navigation />
+      <LangSwitch />
+    </div>
   </nav>
 </header>
 
 <style>
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .logo {
+    height: 2.5rem;
+    width: auto;
+    display: block;
+  }
+
   div {
     display: flex;
     justify-content: space-between;

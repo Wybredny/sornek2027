@@ -1,0 +1,25 @@
+---
+const { lang = 'en' } = Astro.props;
+const target = lang === 'en' ? '/ja/' : '/';
+---
+<a href={target} class="lang" hreflang={lang === 'en' ? 'ja' : 'en'}>
+  {lang === 'en' ? 'JA' : 'EN'}
+</a>
+
+<style>
+  .lang {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 4px;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .lang:hover {
+    color: var(--sp-accent);
+    border-color: var(--sp-accent);
+  }
+</style>

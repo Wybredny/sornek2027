@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Accordion from '../../components/Accordion';
+
+const topics = [
+  {
+    title: 'メーカーからプロダクトオーナーへの転換',
+    body: '部品の供給からプロダクトの所有へ：価格決定力、顧客関係、そしてそれに必要な組織変革について。',
+  },
+  {
+    title: '市場投入までの期間の短縮',
+    body: '高コストな遅延の回避、製品構成の複雑さの低減、コアコンピテンシーの育成など。',
+  },
+  {
+    title: 'エンジニアからマネージャーへ',
+    body: '初めてR&Dマネージャーになる方のメンタリングと、経営陣へのR&Dの損益への影響の理解促進。',
+  },
+  {
+    title: '短期目標と長期目標のバランス',
+    body: 'プロジェクトポートフォリオの最適化と、次の horizon への投資を怠るリスクの評価方法。',
+  },
+  {
+    title: '例外的な課題への対応',
+    body: '重大な問題に対する暫定的なソリューションの提供。',
+  },
+];
+
+const pageTitle = 'Sornek & Partners - R&Dコンサルティング';
+---
+
+<BaseLayout pageTitle={pageTitle}>
+  <div class="home">
+    <section class="hero">
+      <h1 lang="ja">
+        経験豊富なR&D VPとして、あなたの組織におけるR&Dの開発と位置づけで
+        陥りがちな落とし穴を回避するお手伝いをします。
+      </h1>
+      <a class="btn" href="mailto:info@wybredni.pl">お問い合わせ</a>
+    </section>
+
+    <section class="topics">
+      <h2>私にお手伝いできること</h2>
+      <Accordion client:load items={topics} />
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  /* skopiuj tu style .home / .hero / .topics z index.astro */
+</style>
