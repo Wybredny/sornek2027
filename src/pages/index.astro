@@ -1,9 +1,81 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Greeting from '../components/Greeting';
-const pageTitle = "Home Page";
+import Accordion from '../components/Accordion';
+
+const topics = [
+  {
+    title: 'Transition from Manufacturer to Product Owner',
+    body: 'Shifting from delivering parts to owning a product: pricing power, customer relationships and the organizational changes it requires.',
+  },
+  {
+    title: 'Shorten time-to-market',
+    body: 'Avoidance of costly delays, reduction of offering complexity, developing core competences and more.',
+  },
+  {
+    title: 'From engineer to manager',
+    body: 'Mentoring first-time R&D managers and making board members aware of the R&D impact on company P&L.',
+  },
+  {
+    title: 'Balance short and long term targets',
+    body: 'Truly optimize your project portfolio, learn how to estimate the risk of not investing in next-horizon projects.',
+  },
+  {
+    title: 'Overcome extraordinary challenges',
+    body: 'Interim solutions to heavyweight problems.',
+  },
+];
+
+const pageTitle = 'Sornek & Partners - R&D consulting';
 ---
+
 <BaseLayout pageTitle={pageTitle}>
-  <h2>My awesome blog subtitle</h2>
-  <Greeting client:load messages={["Hej", "Hallo", "Hola", "Habari"]} />
+  <div class="home">
+    <section class="hero">
+      <h1>
+        Experienced R&D leader, preventing pitfalls of developing
+        and positioning R&D in your organization.
+      </h1>
+      <a class="cta" href="mailto:info@wybredni.pl">Get in touch</a>
+    </section>
+
+    <section class="topics">
+      <h2>What I can help with</h2>
+      <Accordion client:load items={topics} />
+    </section>
+  </div>
 </BaseLayout>
+
+<style>
+  .home {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+    line-height: 1.25;
+    margin-top: 2rem;
+  }
+
+  .cta {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.75rem 1.5rem;
+    background: #1f5009;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 0.5rem;
+  }
+
+  .cta:hover {
+    background: #32e23b;
+    color: #0d0950;
+  }
+
+  @media (min-width: 768px) {
+    .home {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
