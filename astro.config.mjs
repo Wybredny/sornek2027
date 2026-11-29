@@ -4,11 +4,11 @@ import preact from '@astrojs/preact';
 
 export default defineConfig({
   integrations: [preact()],
-  i18n: {
-    defaultLocale: 'en',
-    locales: ['en', 'ja'],
-    routing: {
-      prefixDefaultLocale: false,
-    },
+ i18n: {
+  defaultLocale: 'en',
+  locales: ['en', 'ja', 'pl'],
+  routing: {
+    prefixDefaultLocale: false,
   },
+},
 });

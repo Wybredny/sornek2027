@@ -28,7 +28,11 @@ const topics = [
 const pageTitle = 'Sornek & Partners - R&Dコンサルティング';
 ---
 
-<BaseLayout pageTitle={pageTitle}>
+
+
+<BaseLayout pageTitle={pageTitle} lang="ja">
+
+
   <div class="home">
     <section class="hero">
       <h1 lang="ja">
@@ -46,5 +50,36 @@ const pageTitle = 'Sornek & Partners - R&Dコンサルティング';
 </BaseLayout>
 
 <style>
-  /* skopiuj tu style .home / .hero / .topics z index.astro */
+ .home {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+    line-height: 1.25;
+    margin-top: 2rem;
+  }
+
+  .cta {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.75rem 1.5rem;
+    background: #1f5009;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 0.5rem;
+  }
+
+  .cta:hover {
+    background: #32e23b;
+    color: #0d0950;
+  }
+
+  @media (min-width: 768px) {
+    .home {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
 </style>

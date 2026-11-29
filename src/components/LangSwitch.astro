@@ -1,10 +1,23 @@
 ---
 const { lang = 'en' } = Astro.props;
-const target = lang === 'en' ? '/ja/' : '/';
+
+const languages = [
+  { code: 'en', label: 'EN', href: '/' },
+  { code: 'ja', label: 'JA', href: '/ja/' },
+  { code: 'pl', label: 'PL', href: '/pl/' },
+];
 ---
-<a href={target} class="lang" hreflang={lang === 'en' ? 'ja' : 'en'}>
-  {lang === 'en' ? 'JA' : 'EN'}
-</a>
+
+{languages.map((l) => (
+  <a
+    href={l.href}
+    class:list={['lang', { active: l.code === lang }]}
+    hreflang={l.code}
+    aria-current={l.code === lang ? 'true' : undefined}
+  >
+    {l.label}
+  </a>
+))}
 
 <style>
   .lang {
@@ -21,5 +34,11 @@ const target = lang === 'en' ? '/ja/' : '/';
   .lang:hover {
     color: var(--sp-accent);
     border-color: var(--sp-accent);
+  }
+
+  .lang.active {
+    background: var(--sp-accent);
+    border-color: var(--sp-accent);
+    color: var(--sp-nav);
   }
 </style>

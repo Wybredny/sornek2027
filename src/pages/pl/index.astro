@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Accordion from '../../components/Accordion';
+
+const topics = [
+  {
+    title: 'メーカーからプロダクトオーナーへの転換',
+    body: '部品の供給からプロダクトの所有へ：価格決定力、顧客関係、そしてそれに必要な組織変革について。',
+  },
+  {
+    title: '市場投入までの期間の短縮',
+    body: '高コストな遅延の回避、製品構成の複雑さの低減、コアコンピテンシーの育成など。',
+  },
+  {
+    title: 'エンジニアからマネージャーへ',
+    body: '初めてR&Dマネージャーになる方のメンタリングと、経営陣へのR&Dの損益への影響の理解促進。',
+  },
+  {
+    title: '短期目標と長期目標のバランス',
+    body: 'プロジェクトポートフォリオの最適化と、次の horizon への投資を怠るリスクの評価方法。',
+  },
+  {
+    title: '例外的な課題への対応',
+    body: '重大な問題に対する暫定的なソリューションの提供。',
+  },
+];
+
+const pageTitle = 'Sornek & Partners - R&D Consulting';
+---
+
+
+
+<BaseLayout pageTitle={pageTitle} lang="pl">
+
+
+  <div class="home">
+    <section class="hero">
+      <h1 lang="pl">
+        Długoletni lider w obszarach R&D
+      </h1>
+      <a class="btn" href="mailto:info@wybredni.pl">お問い合わせ</a>
+    </section>
+
+    <section class="topics">
+      <h2>W czym mogę pomóc</h2>
+      <Accordion client:load items={topics} />
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .home {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+    line-height: 1.25;
+    margin-top: 2rem;
+  }
+
+  .cta {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.75rem 1.5rem;
+    background: #1f5009;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 0.5rem;
+  }
+
+  .cta:hover {
+    background: #32e23b;
+    color: #0d0950;
+  }
+
+  @media (min-width: 768px) {
+    .home {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
