@@ -233,3 +233,26 @@ header nav {
     display: none;
   }
 }
+
+/* ===== Strona główna (EN/JA) ===== */
+.home {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 4vw, 3.4375rem);
+  line-height: 1.25;
+  margin-top: 2rem;
+}
+
+.topics h2 {
+  margin-top: 2rem;
+}
+
+@media (min-width: 768px) {
+  .home {
+    grid-template-columns: 1fr 1fr;
+  }
+}
