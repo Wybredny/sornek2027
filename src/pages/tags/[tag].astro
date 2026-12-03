@@ -26,7 +26,7 @@ const pageTitle = `Posts tagged: ${tag}`;
 ---
 
 <BaseLayout pageTitle={pageTitle}>
-  <h2>{posts.length} post(s) tagged "{tag}"</h2>
+  <h1>{posts.length} post(s) tagged "{tag}"</h1>
   <ul>
     {posts.map((post: any) => (
       <li><a href={`/blog/${post.id}`}>{post.data.title}</a></li>
@@ -35,6 +35,3 @@ const pageTitle = `Posts tagged: ${tag}`;
   <p><a href="/tags/">← All tags</a></p>
 </BaseLayout>
 
-<style>
-  a { color: #00539F; }
-</style>

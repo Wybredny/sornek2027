@@ -22,27 +22,44 @@ const { lang = 'en' } = Astro.props;
   </nav>
 </header>
 
-<style>
-  .nav-left {
+<<style>
+  nav {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    justify-content: space-between;
   }
 
+  .logo-link,
+  .nav-left,
   .nav-right {
     display: flex;
     align-items: center;
+  }
+
+  .nav-left { gap: 0.75rem; }
+  .nav-right { gap: 0.5rem; }
+
+  .logo {
+    height: 2.25rem;
+    width: auto;
+    display: block;
+    filter: brightness(0) invert(1);
+  }
+
+  /* mobile: let the menu links drop to their own full-width row */
+  @media screen and (max-width: 767px) {
+  .nav-right { display: contents; }
+  :global(.nav-links) { order: 3; }
+
+  .nav-left {
+    flex: 1 1 auto;
+    min-width: 0;
     gap: 0.5rem;
   }
 
   .logo {
-    height: 2.5rem;
-    width: auto;
-    display: block;
+    height: 1.75rem;
+    max-width: 100%;
   }
-
-  div {
-    display: flex;
-    justify-content: space-between;
-  }
+}
 </style>
