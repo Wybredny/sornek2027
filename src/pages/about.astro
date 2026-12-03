@@ -22,31 +22,33 @@ const textCase = "lowercase";
 
 
 <BaseLayout pageTitle={pageTitle}>
- 
-<h1>About Me</h1>
-<h2>... some more details about myslef</h2>
 
-  <p>I am working through Astro's introductory tutorial. This is the second page on my website, and it's the first one I built myself!</p>
+<div class="home">
+<section class="about">
+<h2>About us</h2>
 
- <p>Here are a few facts about me:</p>
+<p>Engineers who have run R&amp;D and production, not only advised on them.</p>
+
+<h3>Background</h3>
 <ul>
-  <li>My name is {identity.firstName}.</li>
-  <li>I live in {identity.country} and I work as a {identity.occupation}.</li>
-  {identity.hobbies.length >= 2 &&
-    <li>Two of my hobbies are: {identity.hobbies[0]} and {identity.hobbies[1]}</li>
-  }
+  <li>Aeronautical Engineering, Warsaw University of Technology</li>
+  <li>Ph.D., University of Tokyo</li>
+  <li>Development engineer at Isuzu, Japan</li>
+  <li>Built a local engineering team in Germany</li>
+  <li>Management Board roles in R&amp;D, Technology and production</li>
 </ul>
-<p>My skills are:</p>
+
+<<h3>What we change in R&amp;D</h3>
 <ul>
-  {skills.map((skill) => <li class="skill">{skill}</li>)}
+  <li>From mechanical design to <span class="highlight">software and hardware integration</span></li>
+  <li>From contract manufacturer to <span class="highlight">R&amp;D partner</span></li>
+  <li>From physical cab prototypes to <span class="highlight">Augmented Reality</span></li>
+  <li>From manual cost calculation to <span class="highlight">machine-learning-based cost optimization</span></li>
+  <li>From machine manufacturer to <span class="highlight">advisor on operational efficiency</span></li>
+  <li>From marketing promise to <span class="highlight">data-based performance warranties</span></li>
 </ul>
-{happy && <p>I am happy to be learning Astro!</p>}
-
-{finished && <p>I finished this tutorial!</p>}
-
-{goal === 3 ? <p>My goal is to finish in 3 days.</p> : <p>My goal is not 3 days.</p>}
- 
- 
+ </section>
+ </div>
 
 </BaseLayout>
 

@@ -3,25 +3,17 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Accordion from '../../components/Accordion';
 
 const topics = [
-  {
-    title: 'メーカーからプロダクトオーナーへの転換',
-    body: '部品の供給からプロダクトの所有へ：価格決定力、顧客関係、そしてそれに必要な組織変革について。',
+ {
+    title: 'Od produkcji na zecenie do właściela produktu',
+    body: 'Przestań ograniczać się do realizacji cudzych założeń. Pomożemy Ci w stworzeniu własnych produktów, dzięki czemu zyskasz większą wartość i przejmiesz kontrolę nad własnym rozwojem.',
   },
   {
-    title: '市場投入までの期間の短縮',
-    body: '高コストな遅延の回避、製品構成の複雑さの低減、コアコンピテンシーの育成など。',
+    title: 'Projektowanie dla optymalnego TCO (Total Cost of Ownership)',
+    body: 'Spójrz szerzej niż tylko na cenę zakupu. Pomagamy Ci wyrwać się z wyniszczającej spirali konkurencji cenowej – zamiast tego pozwalamy Ci konkurować wartością.',
   },
   {
-    title: 'エンジニアからマネージャーへ',
-    body: '初めてR&Dマネージャーになる方のメンタリングと、経営陣へのR&Dの損益への影響の理解促進。',
-  },
-  {
-    title: '短期目標と長期目標のバランス',
-    body: 'プロジェクトポートフォリオの最適化と、次の horizon への投資を怠るリスクの評価方法。',
-  },
-  {
-    title: '例外的な課題への対応',
-    body: '重大な問題に対する暫定的なソリューションの提供。',
+    title: 'Sprawiedliwy podział wartości z prac B+R',
+    body: 'Innowacje sprawdzają się najlepiej, gdy wszyscy w całym łańcuchu czerpią z nich korzyści. Pomagamy w budowaniu partnerstw, tak aby korzyści z prac B+R były dzielone z dostawcami i partnerami.',
   },
 ];
 
@@ -36,13 +28,18 @@ const pageTitle = 'Sornek & Partners - R&D Consulting';
   <div class="home">
     <section class="hero">
       <h1 lang="pl">
-        Długoletni lider w obszarach R&D
+        <span class="highlight"> Przejmij inicjatywę</span>,   a nie cały zakres pracy w rozwoju produktu. 
       </h1>
-      <a class="btn" href="mailto:info@wybredni.pl">お問い合わせ</a>
+
+      <h2 lang = "pl">
+      Doradztwo dla firm chcących rozwijać swoją działalność poprzez wprowadzanie własnych produktów.
+      </h2>
+
+      <a class="btn" href="mailto:info@sornek.com">Kontakt</a>
     </section>
 
     <section class="topics">
-      <h2>W czym mogę pomóc</h2>
+      <h2>Nasze specjalności:</h2>
       <Accordion client:load items={topics} />
     </section>
   </div>
