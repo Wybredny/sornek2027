@@ -350,3 +350,24 @@ footer a {
   color: #ffffff;
   text-decoration: underline;
 }
+
+/* ===== Strony tekstowe (blog, tagi) – treść w prawej połowie ===== */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.content-grid > * {
+  grid-column: 2;
+}
+
+@media (max-width: 767px) {
+  .content-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .content-grid > * {
+    grid-column: auto;
+  }
+}

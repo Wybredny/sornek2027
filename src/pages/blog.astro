@@ -10,6 +10,7 @@ const pageTitle = 'My Astro Learning Blog';
 ---
 
 <BaseLayout pageTitle={pageTitle}>
+  <div class="content-grid">
   <h1>Blog</h1>
 <h2>... and my new Blog site!</h2>
 
@@ -20,5 +21,6 @@ const pageTitle = 'My Astro Learning Blog';
       <BlogPost url={`/blog/${post.id}`} title={post.data.title} />
     ))}
   </ul>
+   </div>
 </BaseLayout>
 

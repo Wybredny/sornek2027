@@ -10,12 +10,14 @@ const pageTitle = 'Tag Index';
 ---
 
 <BaseLayout pageTitle={pageTitle}>
+  <div class="content-grid">
   <h1>Tag Index</h1>
   
-  <div class="tags">
+    <div class="tags">
     {tags.map((tag) => (
       <p class="tag"><a href={`/tags/${slugify(tag)}`}>{tag}</a></p>
     ))}
+    </div>
   </div>
 </BaseLayout>
 

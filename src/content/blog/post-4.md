@@ -6,6 +6,21 @@ image:
     url: "https://docs.astro.build/default-og-image.png"
     alt: "The word astro against an illustration of planets and stars."
 pubDate: 2022-08-08
-tags: ["astro", "successes", "learning in public"]
+tags: ["Technology", "TCO", "AI"]
 ---
-This post should show up with my other blog posts, because `import.meta.glob()` is returning a list of all my posts in order to create my list.
+
+
+
+Welcome to my _new blog
+
+## Coming soon
+
+1. **Topic 1**: First, ....
+
+2. **Topic 2**: Then, ....
+
+3. **Topic 3**: Finally, ...
+
+## What's next
+
+Secret ...

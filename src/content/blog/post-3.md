@@ -6,6 +6,21 @@ image:
     url: "https://docs.astro.build/assets/rays.webp"
     alt: "The Astro logo on a dark background with rainbow rays."
 pubDate: 2022-07-15
-tags: ["astro", "learning in public", "setbacks", "community"]
+tags: ["Technology", "TCO", "AI"]
 ---
-It wasn't always smooth sailing, but I'm enjoying building with Astro. And, the [Discord community](https://astro.build/chat) is really friendly and helpful!
+
+
+
+Welcome to my _new blog
+
+## Coming soon
+
+1. **Topic 1**: First, ....
+
+2. **Topic 2**: Then, ....
+
+3. **Topic 3**: Finally, ...
+
+## What's next
+
+Secret ...

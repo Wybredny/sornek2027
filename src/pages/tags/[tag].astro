@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
-const slugify = (tag: string) => tag.toLowerCase().replace(/\s+/g, '-');
+
 
 export async function getStaticPaths() {
   const allPosts = await getCollection('blog');
@@ -16,7 +16,7 @@ export async function getStaticPaths() {
   }
 
   return [...postsByTag.entries()].map(([tag, posts]) => ({
-    params: { tag: slugify(tag) },
+    params: { tag: tag.toLowerCase().replace(/\s+/g, '-') },
     props: { tag, posts },
   }));
 }
@@ -26,6 +26,7 @@ const pageTitle = `Posts tagged: ${tag}`;
 ---
 
 <BaseLayout pageTitle={pageTitle}>
+   <div class="content-grid">
   <h1>{posts.length} post(s) tagged "{tag}"</h1>
   <ul>
     {posts.map((post: any) => (
@@ -33,5 +34,6 @@ const pageTitle = `Posts tagged: ${tag}`;
     ))}
   </ul>
   <p><a href="/tags/">← All tags</a></p>
+  </div>
 </BaseLayout>
 
