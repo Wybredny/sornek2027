@@ -6,7 +6,7 @@ import { getCollection } from 'astro:content';
 const allPosts = (await getCollection('blog')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
-const pageTitle = 'My Astro Learning Blog';
+const pageTitle = 'Blog Page';
 ---
 
 <BaseLayout pageTitle={pageTitle}>
@@ -14,7 +14,7 @@ const pageTitle = 'My Astro Learning Blog';
   <h1>Blog</h1>
 <h2>... and my new Blog site!</h2>
 
-  <p>This site will update as I complete more of the tutorial, so keep checking back and see how my journey is going!</p>
+  <p>This site will update soon!</p>
 
   <ul>
     {allPosts.map((post) => (
