@@ -371,3 +371,72 @@ footer a {
     grid-column: auto;
   }
 }
+
+/* ===== Posty blogowe: gradient zamiast tła, grafika po lewej ===== */
+
+/* Strony postów (body.post-page): bez zdjęcia tła, gradient z palety brandu */
+html:has(body.post-page) {
+  background-image: none;
+  background: linear-gradient(180deg, #1C374A 0, #1C374A 110px, #FFFFFF 240px, #F4F8FB 100%);
+}
+
+/* Wariant ciemny (dark mode) */
+html.dark:has(body.post-page) {
+  background: linear-gradient(180deg, #1C374A 0, #1C374A 110px, #12283C 45%, #0D1B2A 100%);
+}
+
+/* Siatka posta: lewa kolumna (grafika/meta), prawa kolumna (treść) */
+.post-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.post-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 100%;
+}
+
+.post-side img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.post-body {
+  min-width: 0;
+}
+
+/* Mobile: jedna kolumna, grafika na górze */
+@media (max-width: 767px) {
+  .post-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .post-side {
+    max-width: none;
+  }
+}
+
+/* Panele pod treścią posta – czytelność na gradientowym tle */
+.post-side,
+.post-body {
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+/* Ciemny tryb: panel granatowy + jasne nagłówki */
+html.dark:has(body.post-page) .post-side,
+html.dark:has(body.post-page) .post-body {
+  background: rgba(13, 27, 42, 0.72);
+}
+
+html.dark:has(body.post-page) h1,
+html.dark:has(body.post-page) h2,
+html.dark:has(body.post-page) h3 {
+  color: #d9f4ff;
+}
