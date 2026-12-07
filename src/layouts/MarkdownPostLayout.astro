@@ -1,9 +1,9 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import BarChart from '../components/BarChart.astro';
-const { frontmatter } = Astro.props;
+const { frontmatter, lang = 'en' } = Astro.props;
 ---
-<BaseLayout pageTitle={frontmatter.title} bodyClass="post-page">
+<BaseLayout pageTitle={frontmatter.title} description={frontmatter.description} lang={lang} ...>
   <div class="post-grid">
     <aside class="post-side">
       {frontmatter.chart ? <BarChart title={frontmatter.chart.title} unit={frontmatter.chart.unit} data={frontmatter.chart.data} /> : (
@@ -11,10 +11,10 @@ const { frontmatter } = Astro.props;
       )}
       <p><em>{frontmatter.description}</em></p>
       <p>{frontmatter.pubDate.toString().slice(0,10)}</p>
-      <p>Written by: {frontmatter.author}</p>
+      <p id="blog-author">Autor: {frontmatter.author}</p>
       <div class="tags">
         {frontmatter.tags.map((tag: string) => (
-          <p class="tag"><a href={`/tags/${tag.toLowerCase().replace(/\s+/g, '-')}`}>{tag}</a></p>
+          <p class="tag"><a href={`/pl/tags/${tag.toLowerCase().replace(/\s+/g, '-')}`}>{tag}</a></p>
         ))}
       </div>
     </aside>

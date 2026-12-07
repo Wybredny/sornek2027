@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
 
@@ -25,15 +25,15 @@ const { tag, posts } = Astro.props;
 const pageTitle = `Posts tagged: ${tag}`;
 ---
 
-<BaseLayout pageTitle={pageTitle}>
+<BaseLayout pageTitle={pageTitle} lang="pl">
    <div class="content-grid">
   <h1>{posts.length} post(s) tagged "{tag}"</h1>
   <ul>
     {posts.map((post: any) => (
-      <li><a href={`/blog/${post.id}`}>{post.data.title}</a></li>
+       <li><a href={`/pl/blog/${post.id}`}>{post.data.title}</a></li>
     ))}
   </ul>
-  <p><a href="/tags/">← All tags</a></p>
+   <p><a href="/pl/tags/">← Wszystkie tagi</a></p>
   </div>
 </BaseLayout>
 
