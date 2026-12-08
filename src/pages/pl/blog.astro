@@ -13,7 +13,7 @@ const pageTitle = 'Blog';
   <div class="content-grid">
     <h1>Blog</h1>
     <p>Analizy strategiczne, case'y i przemyślenia o tym, jak technologia zmienia zarządzanie firmą.</p>
-    <ul>
+    <ul class="blog-list">
       {allPosts.map((post) => (
         <BlogPost url={`/pl/blog/${post.id}`} title={post.data.title} />
       ))}

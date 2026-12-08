@@ -4,8 +4,9 @@ pubDate: 2026-12-06
 description: 'Dlaczego firmy traktujące badania i rozwój produktów jako pozycję kosztową przegrywają dekadę – i jak przekładać R&D na decyzje zarządcze.'
 author: 'Dr Sornek'
 image:
-    url: 'https://docs.astro.build/assets/rose.webp'
-    alt: 'Abstrakcyjna grafika w odcieniach marki – ilustracja do artykułu o strategii R&D.'
+     url: '/images/rd-strategy.jpg'
+     # Źródło: https://unsplash.com/photos/depth-of-field-photography-of-man-playing-chess-fzOITuS1DIQ (Unsplash License, pobrane 2026-12-08)
+     alt: 'Abstrakcyjna grafika w odcieniach marki – rozproszone punkty układają się w rosnącą strukturę, ilustracja do artykułu o strategii R&D.'
 tags: ["Strategia", "R&D", "Zarządzanie"]
 ---
 
