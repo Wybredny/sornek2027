@@ -335,7 +335,8 @@ header nav {
   }
 
   /* no full-page image on mobile */
-  html {
+  html,
+  html.dark {
     background-image: none;
   }
 

@@ -8,18 +8,25 @@ const languages = [
 ];
 ---
 
-{languages.map((l) => (
-  <a
-    href={l.href}
-    class:list={['lang', { active: l.code === lang }]}
-    hreflang={l.code}
-    aria-current={l.code === lang ? 'true' : undefined}
-  >
-    {l.label}
-  </a>
-))}
+<div class="lang-switch">
+  {languages.map((l) => (
+    <a
+      href={l.href}
+      class:list={['lang', { active: l.code === lang }]}
+      hreflang={l.code}
+      aria-current={l.code === lang ? 'true' : undefined}
+    >
+      {l.label}
+    </a>
+  ))}
+</div>
 
 <style>
+  .lang-switch {
+    display: flex;
+    gap: 0.5rem;
+  }
+
   .lang {
     font-size: 0.8125rem;
     font-weight: 700;

@@ -48,18 +48,29 @@ const { lang = 'en' } = Astro.props;
 
   /* mobile: let the menu links drop to their own full-width row */
   @media screen and (max-width: 767px) {
-  .nav-right { display: contents; }
-  :global(.nav-links) { order: 3; }
+    nav {
+      flex-wrap: wrap;
+    }
 
-  .nav-left {
-    flex: 1 1 auto;
-    min-width: 0;
-    gap: 0.5rem;
-  }
+    .nav-right { display: contents; }
+    :global(.nav-links) { order: 3; }
 
-  .logo {
-    height: 1.75rem;
-    max-width: 100%;
+    :global(.lang-switch) {
+      order: 4;
+      width: 100%;
+      justify-content: center;
+      margin-top: 0.75rem;
+    }
+
+    .nav-left {
+      flex: 1 1 auto;
+      min-width: 0;
+      gap: 0.5rem;
+    }
+
+    .logo {
+      height: 1.75rem;
+      max-width: 100%;
+    }
   }
-}
 </style>
