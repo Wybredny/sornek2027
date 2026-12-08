@@ -3,7 +3,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import "../styles/global.css";
 
-const { pageTitle = 'Portfolio Rafal Sornek', description = '', lang = 'en', bodyClass = '' } = Astro.props;
+const { pageTitle = '', description = '', lang = 'en', bodyClass = '' } = Astro.props;
+const fullTitle = pageTitle ? `${pageTitle} · Sornek&Partners` : 'Sornek&Partners — strategia i technologia';
 ---
 
 
@@ -17,7 +18,7 @@ const { pageTitle = 'Portfolio Rafal Sornek', description = '', lang = 'en', bod
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Noto+Sans+JP:wght@400;700;900&display=swap" />
-    <title>{pageTitle}</title>
+    <title>{fullTitle}</title>
   </head>
   <body class={bodyClass}>
 

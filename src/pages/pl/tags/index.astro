@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const slugify = (tag: string) => tag.toLowerCase().replace(/\s+/g, '-');
+
+const allPosts = await getCollection('blog');
+const tags = [...new Set(allPosts.flatMap((post) => post.data.tags))].sort();
+const pageTitle = 'Tagi';
+---
+
+<BaseLayout pageTitle={pageTitle} lang="pl">
+  <div class="content-grid">
+    <h1>Tagi</h1>
+    <div class="tags">
+      {tags.map((tag) => (
+        <p class="tag"><a href={`/pl/tags/${slugify(tag)}`}>{tag}</a></p>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

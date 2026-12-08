@@ -3,7 +3,12 @@ import BaseLayout from './BaseLayout.astro';
 import BarChart from '../components/BarChart.astro';
 const { frontmatter, lang = 'en' } = Astro.props;
 ---
-<BaseLayout pageTitle={frontmatter.title} description={frontmatter.description} lang={lang} ...>
+<BaseLayout
+  pageTitle={frontmatter.title}
+  description={frontmatter.description}
+  lang={lang}
+  bodyClass="post-page"
+>
   <div class="post-grid">
     <aside class="post-side">
       {frontmatter.chart ? <BarChart title={frontmatter.chart.title} unit={frontmatter.chart.unit} data={frontmatter.chart.data} /> : (
