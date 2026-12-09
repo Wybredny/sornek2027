@@ -24,7 +24,7 @@ Firmy, które traktują R&D inwestycyjnie, mają trzy cechy wspólne:
 
 ## Jak przekładać R&D na język zarządu
 
-Największa przepaść w wielu firmach nie jest technologiczna. Jest **językowa**. Zespół badawczy mówi o prototypach i modelach; zarząd myśli ryzykiem, marżą i horyzontem. Tłumaczać trzeba na oba kierunki:
+Największa przepaść w wielu firmach nie jest technologiczna. Jest **językowa**. Zespół badawczy mówi o prototypach i modelach; zarząd myśli o ryzyku, marży i horyzoncie czasowym. Tłumaczyć trzeba na oba kierunki:
 
 - Zespół R&D powinien raportować **decyzje, które jego praca umożliwia** („możemy wejść na rynek X, bo koszt spadnie trzykrotnie"), a nie aktywność („przetestowaliśmy 14 wariantów")
 - Zarząd powinien pytać o **koszt niewiedzy**: ile nas kosztuje to, że nie znamy odpowiedzi, zanim zlecimy badanie
@@ -40,7 +40,7 @@ Test jest brutalnie prosty. Przy każdym projekcie badawczym zapytaj: *jeśli wy
 
 Nie trzeba budować działu badań od zera. Wystarczy przy najbliższym planowaniu strategicznym zrobić trzy rzeczy:
 
-1. Rozpisz planowane inwestycje w rozwój produktów jak **portfel**: ile trafia na pewniaki, ile na zakłady z oddsami, ile na jedno wielkie pytanie o przyszłość
+1. Rozpisz planowane inwestycje w rozwój produktów jak **portfel**: ile trafi na pewniaki, ile na zakłady z oddsami, ile na jedno wielkie pytanie o przyszłość
 2. Przy każdym wpisie zapisz **decyzję**, którą ma wesprzeć – jednym zdaniem
 3. Zatwierdź **koszt niewiedzy** jako pełnoprawną pozycję planowania: jest tańszy niż decyzja w ciemno
 

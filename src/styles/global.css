@@ -361,8 +361,13 @@ html[lang="ja"] body {
 /* ===== Stylizacja stopki ===== */
 
 footer {
-  padding: 1.5rem 0;
+  background: var(--sp-nav);
+  /* full-bleed background – ten sam trik co header */
+  box-shadow: 0 0 0 100vmax var(--sp-nav);
+  clip-path: inset(0 -100vmax);
+  padding: 1.5rem 1rem;
   text-align: center;
+  margin-top: 2rem;
 }
 
 footer,
