@@ -1,8 +1,10 @@
 ---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+const { lang = 'en' } = Astro.props;
 ---
 <div id="main-menu" class="nav-links">
-  <a href="/">Home</a>
-  <a href="/about/">About</a>
+  <a href={getRelativeLocaleUrl(lang, '')}>Home</a>
+  <a href={getRelativeLocaleUrl(lang, 'about')}>About</a>
   <a href="/pl/blog/">Blog</a>
   <a href="/pl/tags/">Tags</a>
 </div>
